@@ -1,9 +1,39 @@
 name: Checks
 
+# Only when something the checks cover changes: the app, its tests, or the
+# checks themselves. Keep both lists the same.
 on:
   push:
     branches: [main]
+    paths:
+      - lib/**
+      - test/**
+      - assets/**
+      - android/**
+      - ios/**
+      - linux/**
+      - lights.json
+      - LICENSE.md
+      - pubspec.yaml
+      - pubspec.lock
+      - analysis_options.yaml
+      - .githooks/pre-push
+      - .github/workflows/checks.yml
   pull_request:
+    paths:
+      - lib/**
+      - test/**
+      - assets/**
+      - android/**
+      - ios/**
+      - linux/**
+      - lights.json
+      - LICENSE.md
+      - pubspec.yaml
+      - pubspec.lock
+      - analysis_options.yaml
+      - .githooks/pre-push
+      - .github/workflows/checks.yml
 
 permissions:
   contents: read

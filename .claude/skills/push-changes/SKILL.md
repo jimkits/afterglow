@@ -35,7 +35,23 @@ From `main`, named after the change, such as `feature/auto-search` or
 If `main` is behind `origin/main`, branch from `origin/main` instead. If Git
 says that would overwrite changes, stop and tell the user.
 
-## 3. Add the version file
+## 3. Add the version file, if the app changed
+
+Only changes to the app itself get a new version. These are app files:
+
+    lib/  assets/  android/  ios/  linux/  lights.json  LICENSE.md
+    pubspec.yaml  pubspec.lock
+
+`LICENSE.md` and `lights.json` count, because they're built into the app.
+
+Check with:
+
+    git diff --name-only origin/main -- lib assets android ios linux lights.json LICENSE.md pubspec.yaml pubspec.lock
+    git ls-files --others --exclude-standard -- lib assets android ios linux lights.json LICENSE.md pubspec.yaml pubspec.lock
+
+If both print nothing, as for changes to tests, docs, skills or the workflow
+only, skip the rest of this step: no version file and no version change. The
+commit message and pull request describe the change instead.
 
 If `versions/` already has a file for this work that isn't on `origin/main`,
 bring it up to date and use its version. Otherwise:
