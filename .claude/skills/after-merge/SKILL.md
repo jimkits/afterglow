@@ -24,7 +24,11 @@ Stop and tell the user if:
 ## 2. Update main
 
     git switch main
-    git pull --ff-only --prune origin main
+    git fetch --prune origin
+    git pull --ff-only origin main
+
+The fetch also clears references to branches already deleted on GitHub; a pull
+of `main` alone leaves them behind.
 
 If the pull fails, stop and report it. Don't merge, rebase or reset `main`.
 
