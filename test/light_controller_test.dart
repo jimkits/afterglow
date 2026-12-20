@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:screen_backlights/bluetooth_search.dart';
 import 'package:screen_backlights/light.dart';
@@ -250,9 +253,29 @@ void main() {
     controller.dispose();
   });
 
-  test('recognizes Govee Bluetooth names', () {
-    expect(isGoveeName('ihoment_H6172_1A2B'), isTrue);
-    expect(isGoveeName('Galaxy Buds'), isFalse);
-    expect(modelFromName('Govee_H6199_99FF'), 'H6199');
+  test('the app finds lights.json', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final names = await LightNames.bundled();
+    expect(names.isLight('Govee_H618A_1A2B'), isTrue);
+  });
+
+  test('refuses settings that would list every device', () {
+    LightNames make(List<String> prefixes, [String model = 'H[0-9]{4}']) =>
+        LightNames(prefixes: prefixes, modelPattern: model);
+    expect(() => make([]), throwsFormatException);
+    expect(() => make(['Govee', '']), throwsFormatException);
+    expect(() => make(['Govee', '  ']), throwsFormatException);
+    expect(() => make(['Govee'], 'H?'), throwsFormatException);
+    expect(make(['Govee']).isLight('Galaxy Buds'), isFalse);
+  });
+
+  test('recognizes Govee Bluetooth names, using lights.json', () {
+    final json = jsonDecode(File('lights.json').readAsStringSync());
+    final names = LightNames.fromJson(json as Map<String, dynamic>);
+    expect(names.isLight('ihoment_H6172_1A2B'), isTrue);
+    expect(names.isLight('GBK_H618A_1A2B'), isTrue);
+    expect(names.isLight('Galaxy Buds'), isFalse);
+    expect(names.model('Govee_H6199_99FF'), 'H6199');
+    expect(names.model('ihoment_light'), isNull);
   });
 }

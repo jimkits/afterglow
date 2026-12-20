@@ -1,4 +1,4 @@
-Required Notice: Copyright 2026 Dimitrios Bitsanis (https://github.com/jimkits/afterglow)
+Required Notice: Copyright 2026 Dimitrios B. (https://github.com/jimkits/afterglow)
 
 # PolyForm Noncommercial License 1.0.0
 

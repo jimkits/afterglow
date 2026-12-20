@@ -4,6 +4,8 @@ A small Flutter app that controls the Govee lights behind the TV: on/off,
 brightness and color. It talks to them directly over Bluetooth, with no account,
 Wi-Fi or cloud. The installed app has no internet permission at all.
 
+Which Bluetooth names count as lights is set in [lights.json](lights.json).
+
 Govee doesn't document its Bluetooth commands, so they're based on other
 open-source projects and may not suit every model. It works with the H618A.
 

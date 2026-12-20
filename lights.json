@@ -1,0 +1,5 @@
+{
+  "about": "Which Bluetooth devices Afterglow lists as lights. Capitals don't matter. Bundled into the app, so rebuild after a change.",
+  "namePrefixes": ["ihoment", "Govee", "GBK", "GVH"],
+  "modelPattern": "H[0-9A-F]{4}"
+}

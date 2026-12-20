@@ -24,7 +24,7 @@ Read each file whole, not just search results or the first lines.
 
 1. `CLAUDE.md`
 2. `README.md`, then the newest file in `versions/`: what was built and why
-3. `pubspec.yaml`
+3. `pubspec.yaml` and `lights.json`
 4. `lib/`, following how the app is built up:
    `light.dart`, `govee_ble.dart`, `bluetooth_search.dart`,
    `light_session.dart`, `light_controller.dart`, `main.dart`, `home_page.dart`,
