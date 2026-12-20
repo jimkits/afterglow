@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+# Git points these at this repo while a hook runs. Flutter runs git on its own
+# SDK folder, so it would read the wrong repo.
+unset $(git rev-parse --local-env-vars)
+
+if ! command -v flutter >/dev/null; then
+    echo "[pre-push] ERROR: flutter isn't on your PATH. Push aborted." >&2
+    exit 1
+fi
+
+# Not plain "dart": the Flutter snap's version can fail without a message.
+sdk="$(flutter --version --machine | sed -n 's/.*"flutterRoot": "\(.*\)".*/\1/p')"
+
+echo "[pre-push] Checking formatting..."
+if ! "$sdk/bin/dart" format --output=none --set-exit-if-changed lib test; then
+    echo "[pre-push] ERROR: some files aren't formatted. Run: $sdk/bin/dart format lib test. Push aborted." >&2
+    exit 1
+fi
+
+echo "[pre-push] Analyzing (flutter analyze)..."
+if ! flutter analyze; then
+    echo "[pre-push] ERROR: flutter analyze found problems. Push aborted." >&2
+    exit 1
+fi
+
+echo "[pre-push] Running tests (flutter test)..."
+if ! flutter test; then
+    echo "[pre-push] ERROR: tests failed. Push aborted." >&2
+    exit 1
+fi
+
+echo "[pre-push] All checks passed. Proceeding with push."
+exit 0
