@@ -1,0 +1,25 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          # Pinned, because the formatter's output can change between versions.
+          flutter-version: 3.44.9
+          cache: true
+      - run: flutter pub get
+      # The same script as the local hook, so the two can't drift apart.
+      - name: Format, analyze and test
+        run: .githooks/pre-push
